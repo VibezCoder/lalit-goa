@@ -1,5 +1,0 @@
-{
-  "name": "lalit-goa-concept",
-  "private": true,
-  "scripts": { "start": "npx --yes serve public" }
-}
