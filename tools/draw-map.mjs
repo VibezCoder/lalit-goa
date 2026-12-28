@@ -7,9 +7,9 @@ const rr=(a,b)=>a+(b-a)*R(),lerp=(a,b,t)=>a+(b-a)*t,cl=(v,a=0,b=1)=>Math.max(a,M
 const H=(x,y)=>{let n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n)};
 const N=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return lerp(lerp(H(i,j),H(i+1,j),u),lerp(H(i,j+1),H(i+1,j+1),u),v)};
 const F=(x,y)=>N(x,y)*.55+N(x*2.1+9,y*2.1)*.28+N(x*4.3,y*4.3+5)*.17;
-const n1=v=>{const s=(Math.round(v*10)/10).toString();return s.replace(/^(-?)0\./,'$1.')};
+const n1=v=>String(Math.round(v)||0); // whole map units: at 0.3 px per unit, decimals are invisible
 const P=(x,y)=>n1(x)+' '+n1(y);
-const q1=v=>Math.round(v*10)/10;
+const q1=v=>Math.round(v);
 const line=p=>{let x=q1(p[0][0]),y=q1(p[0][1]),d='M'+P(x,y)+'l';d+=p.slice(1).map(q=>{const X=q1(q[0]),Y=q1(q[1]),o=P(X-x,Y-y);x=X;y=Y;return o}).join(' ');return d.replace(/ -/g,'-')};
 // smooth curve through points
 function cr(pts,closed=false,step=10){const o=[],n=pts.length,g=i=>closed?pts[(i+n)%n]:pts[cl(i,0,n-1)];

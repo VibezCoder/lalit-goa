@@ -20,7 +20,7 @@ td:first-child{font-weight:600}
 <body>
 <main>
 <h1>The LaLiT Golf &amp; Spa Resort Goa: website review</h1>
-<p>Checked 26 December 2026. Page reviewed: <a href="https://www.thelalit.com/the-lalit-goa/">https://www.thelalit.com/the-lalit-goa/</a> and its Goa subpages. This is an independent review and design proposal, not an official document of the hotel.</p>
+<p>Checked 26 December 2026; speed and page checks measured 28 December 2026. Page reviewed: <a href="https://www.thelalit.com/the-lalit-goa/">https://www.thelalit.com/the-lalit-goa/</a> and its Goa subpages. This is an independent review and design proposal, not an official document of the hotel. Method and raw data: <a href="https://github.com/Viz-07/india-hotel-remakes/blob/cloud-redesign/docs/research/audit-methodology.md">audit methodology</a> · <a href="https://github.com/Viz-07/india-hotel-remakes/blob/cloud-redesign/docs/research/site-audits-2026-12-28/official/lalit-goa.json">desktop JSON</a> · <a href="https://github.com/Viz-07/india-hotel-remakes/blob/cloud-redesign/docs/research/site-audits-2026-12-28/official/lalit-goa-mobile.json">phone JSON</a>.</p>
 <h2>In short</h2>
 <p>The resort has a full section of its own on the group website, with rooms, dining, spa, golf, events and a booking form. The problems we found are in the details: phone numbers that do not dial correctly, a museum photo from the wrong country, two different spa names, and golf missing from the menus. Most can be fixed without a redesign.</p>
 <h2>What the hotel already has going for it</h2>
@@ -58,6 +58,45 @@ td:first-child{font-weight:600}
 <tr><td data-l="Problem">Cannot pinch to zoom on some phones</td><td data-l="What a guest sees">The page asks phones to disable zooming. Some phones ignore this, others obey it.</td><td data-l="How we saw it">Page source. Not tested on a physical phone.</td></tr>
 <tr><td data-l="Problem">Small error</td><td data-l="What a guest sees">The dining page says "Mutlticuise" for "Multicuisine".</td><td data-l="How we saw it">Phone view.</td></tr>
 </tbody></table>
+<h2>Speed and page weight, measured on 28 December 2026</h2>
+<p>One fresh visit per device in Chrome on one computer and connection, with an empty cache. Desktop window 1440 pixels wide; phone 390 pixels wide, identifying as an Android phone. This is a single lab measurement, not a real-phone or mobile-data test.</p>
+<table><thead><tr><th>Measure</th><th>Desktop</th><th>Phone</th></tr></thead><tbody>
+<tr><td data-l="Measure">Amount downloaded</td><td data-l="Desktop">9,305 KB</td><td data-l="Phone">5,406 KB</td></tr>
+<tr><td data-l="Measure">Files requested</td><td data-l="Desktop">128</td><td data-l="Phone">147</td></tr>
+<tr><td data-l="Measure">First byte from the server (TTFB)</td><td data-l="Desktop">0.85 seconds</td><td data-l="Phone">0.87 seconds</td></tr>
+<tr><td data-l="Measure">First content on screen (FCP)</td><td data-l="Desktop">1.7 seconds</td><td data-l="Phone">1.2 seconds</td></tr>
+<tr><td data-l="Measure">Page ready (DOMContentLoaded)</td><td data-l="Desktop">5.4 seconds</td><td data-l="Phone">2.4 seconds</td></tr>
+<tr><td data-l="Measure">Everything loaded (load)</td><td data-l="Desktop">6.3 seconds</td><td data-l="Phone">6.2 seconds</td></tr>
+<tr><td data-l="Measure">Largest element shown (LCP)</td><td data-l="Desktop">5.7 seconds — the resort facade image</td><td data-l="Phone">2.5 seconds — the facade image, mobile crop</td></tr>
+<tr><td data-l="Measure">Page movement while loading (CLS)</td><td data-l="Desktop">0.063 (Google's "good" limit is 0.10)</td><td data-l="Phone">0.17</td></tr>
+<tr><td data-l="Measure">Main-thread blocking (time past 50 ms per long task)</td><td data-l="Desktop">2.1 seconds across 28 tasks</td><td data-l="Phone">2.0 seconds across 30 tasks</td></tr>
+<tr><td data-l="Measure">Main page file, unpacked</td><td data-l="Desktop">139 KB</td><td data-l="Phone">132 KB</td></tr>
+<tr><td data-l="Measure">Sideways scrolling</td><td data-l="Desktop">None</td><td data-l="Phone">None</td></tr>
+</tbody></table>
+<ul>
+<li><strong>What makes it heavy:</strong> the desktop home page downloads a 4.5 MB background video ("GOA.mp4"), plus a 367 KB villa photo, the 359 KB reCAPTCHA script, a 275 KB facade image, a 179 KB Meta pixel and a 159 KB JPEG loaded as styling. The phone page skips the large video but still downloads big JPEGs (Gazebo 290 KB, museum 230 KB, temple 206 KB, food 172 KB).</li>
+<li><strong>Outside services:</strong> 26 on desktop and 33 on phone. The busiest are Google (22 requests), Google Tag Manager (10), a booking widget (6), Meta and Tripadvisor widgets, Sojern and DoubleClick.</li>
+<li><strong>Pictures:</strong> 55 on desktop and 63 on phone. 3 on desktop have no text description (2 have no description attribute at all). None are set to load as you scroll, and 55 of 55 on desktop give no width and height.</li>
+<li><strong>Script errors:</strong> desktop reported a missing map element ("Map: Expected mapDiv of type HTMLElement but was passed null"); the phone view also reported a TypeError about "CTC". No visitor-visible failure was linked to them on 26 December.</li>
+</ul>
+<p>For comparison, the concept page on Render (26 December build) measured 1,679 KB in 21 requests on desktop (LCP 1.7 s, CLS 0) and 1,422 KB in 19 requests on phone (LCP 0.5 s, CLS 0). The concept is one page, not a full replacement, and was measured on a different day and host, so this is an illustration rather than a like-for-like speed claim.</p>
+<h2>Search, accessibility and booking checks (28 December 2026)</h2>
+<table><thead><tr><th>Check</th><th>What we found</th></tr></thead><tbody>
+<tr><td data-l="Check">Search title</td><td data-l="What we found">"Best 5 Star Resort &amp; Luxury Hotel in Goa - The LaLiT Goa" (56 characters).</td></tr>
+<tr><td data-l="Check">Description under the search link</td><td data-l="What we found">Present, 182 characters — long for search results, and repeats "best-known 5-star hotels in Goa". Still names the spa "Rejuve" while the spa page says "Spiceology".</td></tr>
+<tr><td data-l="Check">Canonical address and social cards</td><td data-l="What we found">Canonical address set to the official page. Open Graph and Twitter tags are present, but the page is marked as an "article" rather than a hotel/resort.</td></tr>
+<tr><td data-l="Check">Indexing and phone display</td><td data-l="What we found">Indexable with full snippet and image previews. Phone display asks phones to disable pinch-zoom.</td></tr>
+<tr><td data-l="Check">Headings and structured data</td><td data-l="What we found">Two H1 headings ("Welcome to The LaLiT Golf &amp; Spa Resort Goa – The Best 5 Star Resort in Goa" and "Frequently Asked Questions"); 12 H2 and 26 H3. Structured data covers website, organisation, breadcrumb, resort and FAQ.</td></tr>
+<tr><td data-l="Check">Pictures</td><td data-l="What we found">55 desktop / 63 phone; 3 without text description on desktop; none load on scroll; 55 give no width and height.</td></tr>
+<tr><td data-l="Check">Booking and contact path</td><td data-l="What we found">Booking buttons are in-page controls ("Book A Stay", "Check Availability", 8 matching labels) that open a widget; no direct booking-engine address appears in the page. No phone link on desktop or phone; numbers are plain text. One email link (goaresv@thelalit.com); no WhatsApp link. Six forms, six embedded frames and one video on desktop. Not submitted or tested.</td></tr>
+</tbody></table>
+<h2>Three comparable hotels</h2>
+<p>Chosen on 28 December 2026 for location and segment overlap. They are named for context only; we did not audit their websites and make no claim about their figures.</p>
+<table><thead><tr><th>Hotel</th><th>Where</th><th>Why it is comparable</th></tr></thead><tbody>
+<tr><td data-l="Hotel">Taj Exotica Resort &amp; Spa Goa</td><td data-l="Where">Benaulim</td><td data-l="Why">South Goa luxury beach resort competing for premium leisure, weddings and corporate groups.</td></tr>
+<tr><td data-l="Hotel">The St. Regis Goa Resort</td><td data-l="Where">Mobor</td><td data-l="Why">Large luxury South Goa resort with golf-adjacent leisure, wedding and conference capacity.</td></tr>
+<tr><td data-l="Hotel">Alila Diwa Goa</td><td data-l="Where">Majorda</td><td data-l="Why">Upscale South Goa resort with a destination-wedding and leisure focus.</td></tr>
+</tbody></table>
 <h2>What the concept does differently, and why</h2>
 <p>The concept is a single page called "Nine, between the hills and the sea".</p>
 <ul>
@@ -68,25 +107,30 @@ td:first-child{font-weight:600}
 <li><strong>Booking stays with the hotel.</strong> "Book" links to the hotel's own website. The concept has no forms and collects no guest data.</li>
 </ul>
 <p>Limits: it is a proposal, not a working replacement. It has no booking engine or offers, the nine stops are not the golf holes, and on a phone its tappable phone number is at the end of the page. Its photos are the hotel's and need permission before any public use.</p>
-<h2>The first five fixes</h2>
-<p>Numbers 1 to 4 are content edits your own team should be able to make. Number 5 may need the group's web team.</p>
-<ol>
-<li><strong>Make each phone number dial correctly.</strong> One link per full number on the contact and location pages, and tappable numbers on the home and dining pages.</li>
-<li><strong>Replace the museum photo</strong> with one of the museum in Goa that you have the right to use.</li>
-<li><strong>Settle the spa name</strong> in the search description and the search engine data.</li>
-<li><strong>Rewrite the booking answer</strong> so it sends guests to your own booking form first. Correct "Mutlticuise" in the same pass.</li>
-<li><strong>Add Golf and Contact to the menus,</strong> including the phone menu, and put words under the icons.</li>
-</ol>
+<h2>First actions, scored by impact and effort</h2>
+<p>Impact (1–5) is the expected effect on discovery, conversion or trust. Effort (1–5) runs from a content edit the team can make today (1) to a vendor-led build (5). Score = Impact × (6 − Effort): 20–25 do first (next 30 days), 12–19 schedule (30–90 days), 11 or less later unless a dependency clears.</p>
+<table><thead><tr><th>Action</th><th>Impact</th><th>Effort</th><th>Score</th><th>Who</th></tr></thead><tbody>
+<tr><td data-l="Action">Make every phone link dial a complete number, and make the plain-text numbers on the home and dining pages tappable.</td><td data-l="Impact">4</td><td data-l="Effort">1</td><td data-l="Score">20 — do first</td><td data-l="Who">Your team</td></tr>
+<tr><td data-l="Action">Replace the US Navy museum photo with a rights-cleared photo of the museum in Goa.</td><td data-l="Impact">4</td><td data-l="Effort">1</td><td data-l="Score">20 — do first</td><td data-l="Who">Your team</td></tr>
+<tr><td data-l="Action">Replace or compress the 4.5 MB "GOA.mp4" video, let off-screen images load on scroll, add picture dimensions and cut unused outside tags.</td><td data-l="Impact">5</td><td data-l="Effort">2</td><td data-l="Score">20 — do first</td><td data-l="Who">Group web team</td></tr>
+<tr><td data-l="Action">Add Golf and Contact to the menus (including phone), and put words under the six icon-only links.</td><td data-l="Impact">4</td><td data-l="Effort">2</td><td data-l="Score">16 — schedule</td><td data-l="Who">Group web team</td></tr>
+<tr><td data-l="Action">Settle the spa name in the search description and search-engine data; correct "Mutlticuise"; rewrite the booking answer to lead to your own booking form.</td><td data-l="Impact">3</td><td data-l="Effort">1</td><td data-l="Score">15 — schedule</td><td data-l="Who">Your team / group web team</td></tr>
+<tr><td data-l="Action">Trim the repeated "best 5 star" wording and tighten the long introduction text.</td><td data-l="Impact">3</td><td data-l="Effort">1</td><td data-l="Score">15 — schedule</td><td data-l="Who">Your team</td></tr>
+<tr><td data-l="Action">Use one H1 (make the FAQ heading an H2), trim the 182-character search description, remove the zoom block and add text descriptions to the 3 pictures without one.</td><td data-l="Impact">3</td><td data-l="Effort">2</td><td data-l="Score">12 — schedule</td><td data-l="Who">Group web team</td></tr>
+<tr><td data-l="Action">Investigate the map-start and "CTC" script errors.</td><td data-l="Impact">2</td><td data-l="Effort">2</td><td data-l="Score">8 — later</td><td data-l="Who">Group web team</td></tr>
+<tr><td data-l="Action">Sample twelve months of guest reviews for recurring themes and reply consistently.</td><td data-l="Impact">3</td><td data-l="Effort">3</td><td data-l="Score">9 — later</td><td data-l="Who">Your team</td></tr>
+</tbody></table>
 <h2>What we did not measure</h2>
 <ul>
-<li>Loading speed.</li>
+<li>Real iPhones or Android phones, mobile data, Safari or Firefox. Phone checks were emulated in Chrome at 390 pixels wide.</li>
+<li>Speed on a second visit or at another time of day; the 28 December figures are one lab snapshot per device.</li>
 <li>Search ranking or how results appear.</li>
 <li>Visitor numbers, bookings or revenue. We make no claim that any problem above has cost a booking.</li>
 <li>Booking beyond the first form, and table or spa booking.</li>
 <li>A full accessibility test.</li>
-<li>Physical phones, iPhone or Safari. Phone checks were emulated in Chrome.</li>
 <li>Every page of the Goa section.</li>
 </ul>
+<p>Shared definitions, device settings and limits: <a href="https://github.com/Viz-07/india-hotel-remakes/blob/cloud-redesign/docs/research/audit-methodology.md">docs/research/audit-methodology.md</a>. Raw measurements: <a href="https://github.com/Viz-07/india-hotel-remakes/blob/cloud-redesign/docs/research/site-audits-2026-12-28/official/lalit-goa.json">desktop</a> and <a href="https://github.com/Viz-07/india-hotel-remakes/blob/cloud-redesign/docs/research/site-audits-2026-12-28/official/lalit-goa-mobile.json">phone</a>.</p>
 </main>
 </body>
 </html>
